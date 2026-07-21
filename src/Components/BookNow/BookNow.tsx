@@ -125,14 +125,14 @@ const BookNow: React.FC = () => {
     const [address, setAddress] = useState("");
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
+    const [sent, setSent] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
-        console.log(import.meta.env.VITE_EMAILJS_SERVICE_ID);
-        console.log(import.meta.env.VITE_EMAILJS_TEMPLATE_ID);
-        console.log(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+
         try {
+            //  Send booking request to B.Major (owner) — uses TEMPLATE_ID, fixed To Email
             await emailjs.send(
                 import.meta.env.VITE_EMAILJS_SERVICE_ID,
                 import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -146,21 +146,34 @@ const BookNow: React.FC = () => {
                 import.meta.env.VITE_EMAILJS_PUBLIC_KEY
             );
 
-            alert("Booking Request Sent Successfully!");
+            //  Send auto reply to the customer — uses AUTOREPLY_TEMPLATE_ID, To Email = {{from_email}}
+            await emailjs.send(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID,
+                {
+                    from_name: name,
+                    from_email: email,
+                    phone: phone,
+                    address: address,
+                },
+                import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+            );
+
+            setSent(true);
 
             setName("");
             setPhone("");
             setEmail("");
             setAddress("");
             setMessage("");
+
+            setTimeout(() => setSent(false), 4000);
         } catch (error) {
-            console.error(error);
-            alert("Something went wrong.");
+            console.error("EmailJS Error:", error);
         } finally {
             setLoading(false);
         }
     };
-
     return (
         <section className="relative w-full overflow-hidden bg-black py-12 text-white" id="bookNow">
             <div className="absolute inset-0">
@@ -280,19 +293,22 @@ const BookNow: React.FC = () => {
                         <motion.div variants={fadeUp}>
                             <motion.button
                                 type="submit"
+                                disabled={loading}
                                 whileHover="hover"
                                 initial="rest"
                                 animate="rest"
-                                className="relative w-full overflow-hidden border border-[#ff2d2d] px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-white sm:w-auto"
+                                className={`relative w-full overflow-hidden border px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-white transition-colors duration-300 sm:w-auto ${
+                                    sent ? "border-green-500" : "border-[#ff2d2d]"
+                                }`}
                             >
                                 <motion.span
                                     variants={{ rest: { scaleX: 0 }, hover: { scaleX: 1 } }}
                                     transition={{ duration: 0.35, ease: "easeInOut" }}
                                     style={{ originX: 0 }}
-                                    className="absolute inset-0 bg-[#ff2d2d]"
+                                    className={`absolute inset-0 ${sent ? "bg-green-500" : "bg-[#ff2d2d]"}`}
                                 />
                                 <span className="relative">
-                                    {loading ? "Sending..." : "Submit Request →"}
+                                    {sent ? "Request Sent ✓" : loading ? "Sending..." : "Submit Request →"}
                                 </span>
                             </motion.button>
                         </motion.div>

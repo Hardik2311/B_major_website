@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import bmajorLogo from "../../../public/images/bmajorLogo.png";
+import Logo from "../../../public/images/bmajorLogo.png"
 import { Link } from "react-router-dom";
 import { FaInstagram, FaYoutube, FaFacebookF } from "react-icons/fa6";
 type IconProps = { className?: string };
@@ -129,7 +129,7 @@ const Footer: React.FC = () => {
                         className="lg:w-[42%] lg:pr-16"
                     >
                         <img
-                            src={bmajorLogo}
+                            src={Logo}
                             alt="B.Major"
                             className="h-12 w-auto sm:h-14"
                         />
