@@ -4,7 +4,7 @@ import { useEffect } from "react";
 const sections = [
     {
         title: "1. Who We Are",
-        content: `This website (the "Site") is the official portfolio and booking page for B.Major, a
+        content: `This website is the official portfolio and booking page for B.Major, a
         professional DJ. This Privacy Policy explains what information we collect when you visit
         or interact with this Site, and how that information is used.`,
     },
@@ -40,7 +40,7 @@ const sections = [
         title: "6. Gallery & Event Photos",
         content: `Photos and videos featured in the Gallery / Live Moments sections are from past
         performances and events. If you appear in event photography and would like an image removed,
-        you may contact us using the details below.`,
+        you may contact us using the details. Please mail at needbmajor@gmail.com`,
     },
     {
         title: "7. Data Security",
@@ -63,7 +63,7 @@ const sections = [
     {
         title: "10. Changes to This Policy",
         content: `This Privacy Policy may be updated periodically to reflect changes in practices or
-        legal requirements. The "Last Updated" date below will indicate when changes were last made.`,
+        legal requirements.`,
     },
     {
         title: "11. Contact Us",

@@ -4,15 +4,27 @@ import { FaXmark, FaVolumeHigh, FaVolumeXmark, FaPlay } from "react-icons/fa6";
 import RevealText from "../RevealText";
 
 // Swap these with your real event media
-import img1 from "../../../public/images/Image1.png";
-import img2 from "../../../public/images/image2.png";
+import img1 from "../../../public/images/IMG_8993.png"
+import img2 from "../../../public/images/Image1.png";
 import img3 from "../../../public/images/Pool Party Song selection.png";
 import img4 from "../../../public/images/Image4.png";
-import vid1 from "../../../public/Videos/event-highlight.mp4";
-import vid2 from "../../../public/Videos/Udta punjab.mp4";
-import vid3 from "../../../public/Videos/lak28.mp4";
-import vid4 from "../../../public/Videos/Extra - Golmaal .mp4";
+import vid1 from "../../../public/Videos/Video Project (1).mp4";
+import vid2 from "../../../public/Videos/Are we ready_!.mp4";
+// import vid2 from "../../../public/Videos/Video Project (2).mp4";
+import vid3 from "../../../public/Videos/Video Project (3).mp4";
+import vid4 from "../../../public/Videos/Video Project (4).mp4";
+import vid5 from "../../../public/Videos/Video Project (5).mp4";
+import vid6 from "../../../public/Videos/Video Project (6).mp4";
+import vid7 from "../../../public/Videos/Maria Maria.mp4";
+import vid8 from "../../../public/Videos/Move your body extra.mp4";
+import vid9 from "../../../public/Videos/Move your body 2.mp4";
+import vid10 from "../../../public/Videos/IMG_6026.mp4";
+import vid11 from "../../../public/Videos/IMG_9007.mp4";
 import img5 from "../../../public/images/image7.png";
+import vid12 from "../../../public/Videos/Char Bottle Vodka gif.mp4";
+import vid13 from "../../../public/Videos/IMG_0165.mp4";
+import vid14 from "../../../public/Videos/Back Jump.mp4";
+import vid15 from "../../../public/Videos/Qutub minar.mp4"
 
 type Category = "All" | "Coffee Rave" | "Gym Rave" | "Running Rave" | "Bar/Club";
 
@@ -21,21 +33,31 @@ interface GalleryItem {
     type: "image" | "video";
     src: string;
     category: Exclude<Category, "All">;
-    title: string;
 }
 
 const filters: Category[] = ["All", "Coffee Rave", "Gym Rave", "Running Rave", "Bar/Club"];
 
 const galleryItems: GalleryItem[] = [
-    { id: 1, type: "image", src: img5, category: "Coffee Rave", title: "" },
-    { id: 2, type: "video", src: vid1, category: "Bar/Club", title: "" },
-    { id: 3, type: "image", src: img2, category: "Gym Rave", title: "" },
-    { id: 4, type: "image", src: img3, category: "Bar/Club", title: "" },
-    { id: 5, type: "image", src: img4, category: "Running Rave", title: "" },
-    { id: 6, type: "video", src: vid2, category: "Bar/Club", title: "" },
-    { id: 7, type: "video", src: vid3, category: "Bar/Club", title: "" },
-    { id: 8, type: "video", src: vid4, category: "Bar/Club", title: "" },
-    { id: 9, type: "image", src: img1, category: "Bar/Club", title: "" },
+    { id: 1, type: "image", src: img1, category: "Gym Rave"},
+    { id: 2, type: "video", src: vid1, category: "Bar/Club"},
+    { id: 6, type: "video", src: vid11, category: "Gym Rave"},
+    { id: 3, type: "image", src: img2, category: "Bar/Club"},
+    { id: 4, type: "image", src: img3, category: "Bar/Club"},
+    { id: 5, type: "image", src: img4, category: "Running Rave"},
+    { id: 20, type: "video", src: vid15, category: "Bar/Club"},
+    { id: 7, type: "video", src: vid3, category: "Gym Rave"},
+    { id: 15, type: "video", src: vid10, category: "Bar/Club"},
+    { id: 8, type: "video", src: vid4, category: "Bar/Club"},
+    { id: 9, type: "image", src: img5, category: "Bar/Club"},
+    { id: 10, type: "video", src: vid5, category: "Bar/Club"},
+    { id: 11, type: "video", src: vid6, category: "Coffee Rave"},
+    { id: 12, type: "video", src: vid7, category: "Coffee Rave"},
+    { id: 13, type: "video", src: vid8, category: "Coffee Rave"},
+    { id: 14, type: "video", src: vid9, category: "Coffee Rave"},
+    { id: 16, type: "video", src: vid2, category: "Bar/Club"},
+    { id: 17, type: "video", src: vid12, category: "Gym Rave"},
+    { id: 18, type: "video", src: vid13, category: "Running Rave"},
+    { id: 19, type: "video", src: vid14, category: "Gym Rave"},
 ];
 
 // Autoplaying video used inside a grid card
@@ -53,10 +75,19 @@ const Gallery = () => {
     const [activeFilter, setActiveFilter] = useState<Category>("All");
     const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
     const [isMuted, setIsMuted] = useState(true);
+    const [isMobile, setIsMobile] = useState(false);
     const modalVideoRef = useRef<HTMLVideoElement>(null);
 
-    const filteredItems =
-        activeFilter === "All" ? galleryItems : galleryItems.filter((item) => item.category === activeFilter);
+    const filteredItems = (
+        activeFilter === "All" ? galleryItems : galleryItems.filter((item) => item.category === activeFilter)
+    ).slice(0, isMobile ? 9 : 12);
+
+    useEffect(() => {
+        const checkScreen = () => setIsMobile(window.innerWidth < 1024);
+        checkScreen();
+        window.addEventListener("resize", checkScreen);
+        return () => window.removeEventListener("resize", checkScreen);
+    }, []);
 
     useEffect(() => {
         if (selectedItem?.type === "video" && modalVideoRef.current) {
@@ -101,8 +132,8 @@ const Gallery = () => {
                             key={filter}
                             onClick={() => setActiveFilter(filter)}
                             className={`rounded-full border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all ${activeFilter === filter
-                                    ? "border-red-500 bg-red-600 text-white"
-                                    : "border-white/15 bg-white/5 text-zinc-400 hover:border-red-500/40 hover:text-white"
+                                ? "border-red-500 bg-red-600 text-white"
+                                : "border-white/15 bg-white/5 text-zinc-400 hover:border-red-500/40 hover:text-white"
                                 }`}
                         >
                             {filter}
@@ -132,7 +163,6 @@ const Gallery = () => {
                                 ) : (
                                     <img
                                         src={item.src}
-                                        alt={item.title}
                                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     />
                                 )}
@@ -150,7 +180,6 @@ const Gallery = () => {
                                         <p className="text-[9px] font-bold uppercase tracking-wider text-red-500">
                                             {item.category}
                                         </p>
-                                        <h3 className="text-xs font-bold text-white">{item.title}</h3>
                                     </div>
                                 </div>
                             </motion.div>
@@ -215,7 +244,6 @@ const Gallery = () => {
                             ) : (
                                 <img
                                     src={selectedItem.src}
-                                    alt={selectedItem.title}
                                     className="h-full w-full object-contain"
                                 />
                             )}

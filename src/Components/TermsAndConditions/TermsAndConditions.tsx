@@ -4,7 +4,7 @@ import { useEffect } from "react";
 const sections = [
     {
         title: "1. Acceptance of Terms",
-        content: `By accessing or using this website (the "Site"), or by submitting a booking enquiry
+        content: `By accessing or using this website, or by submitting a booking enquiry
         through it, you agree to be bound by these Terms & Conditions. If you do not agree with any
         part of these terms, please do not use this Site.`,
     },
@@ -41,9 +41,9 @@ const sections = [
     },
     {
         title: "7. Intellectual Property",
-        content: `All content on this Site — including mixes, photos, videos, logos, and written
-        content — is the property of B.Major unless otherwise credited, and may not be copied,
-        redistributed, or used commercially without prior written permission.`,
+        content: `All content on this Site — including branding, logos, photos, videos, mixes, graphics, and written content — is the property of B.Major unless otherwise stated, and may not be copied, reproduced, distributed, or used for commercial purposes without prior written permission.
+        Any songs, music tracks, or audio used on this Site — including in mixes, videos, or performances — are the property of their respective copyright owners. B.Major does not own, and does not claim any ownership or rights over, such music. All such content is used solely for promotional and entertainment purposes, with no commercial intent.
+        If you are a copyright owner and have any questions, concerns, or objections regarding any content available on this Site, please feel free to contact us at needbmajor@gmail.com. We will review your request promptly and take appropriate action if necessary.`
     },
     {
         title: "8. Use of Event Media",
@@ -72,7 +72,9 @@ const sections = [
     {
         title: "12. Governing Law",
         content: `These Terms shall be governed by and interpreted in accordance with the laws of
-        India, without regard to conflict of law principles.`,
+        India, without regard to conflict of law principles. Any disputes arising out of or in
+        connection with these Terms shall be subject to the exclusive jurisdiction of the courts
+        located in Delhi NCR / Uttar Pradesh.`,
     },
     {
         title: "13. Contact",
