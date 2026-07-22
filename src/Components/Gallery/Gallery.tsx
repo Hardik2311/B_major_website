@@ -10,7 +10,6 @@ import img3 from "../../../public/images/Pool Party Song selection.png";
 import img4 from "../../../public/images/Image4.png";
 import vid1 from "../../../public/Videos/Video Project (1).mp4";
 import vid2 from "../../../public/Videos/Are we ready_!.mp4";
-// import vid2 from "../../../public/Videos/Video Project (2).mp4";
 import vid3 from "../../../public/Videos/Video Project (3).mp4";
 import vid4 from "../../../public/Videos/Video Project (4).mp4";
 import vid5 from "../../../public/Videos/Video Project (5).mp4";
