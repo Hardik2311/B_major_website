@@ -4,7 +4,7 @@ import { FaXmark, FaVolumeHigh, FaVolumeXmark, FaPlay, FaArrowUpRightFromSquare 
 import RevealText from "../RevealText";
 
 // Swap these with your real event media
-import img1 from "../../../public/images/IMG_8993.png"
+import img1 from "../../../public/images/IMG_8993.jpeg"
 import img2 from "../../../public/images/Pool Party Song selection.png";
 import img3 from "../../../public/images/Image4.png";
 import img4 from "../../../public/images/image7.png";
