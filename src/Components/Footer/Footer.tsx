@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import Logo from "../../../public/images/bmajorLogo.png"
+import Logo from "../../../public/images/Logo.png"
 import { Link } from "react-router-dom";
 import { FaInstagram, FaYoutube, FaFacebookF } from "react-icons/fa6";
 type IconProps = { className?: string };

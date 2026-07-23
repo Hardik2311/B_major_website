@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import RevealText from "../RevealText";
 import bgVideo from "../../../public/Videos/Video Project (7).mp4";
@@ -14,24 +13,21 @@ import event8 from "../../../public/images/image11.png";
 import event9 from "../../../public/images/image12.png";
 
 const highlights = [
-    { image: event1, title: "Sunburn Arena", city: "Goa", year: "2025" },
-    { image: event3, title: "Royal Wedding", city: "Udaipur", year: "2024" },
-    { image: event4, title: "Corporate Gala", city: "Mumbai", year: "2024" },
-    { image: event2, title: "Club Kitty Su", city: "Delhi", year: "2025" },
-    { image: event8, title: "Corporate Gala", city: "Mumbai", year: "2024" },
-    { image: event5, title: "Corporate Gala", city: "Mumbai", year: "2024" },
-    { image: event6, title: "Corporate Gala", city: "Mumbai", year: "2024" },
-    { image: event7, title: "Corporate Gala", city: "Mumbai", year: "2024" },
-    { image: event9, title: "Corporate Gala", city: "Mumbai", year: "2024" },
+    { image: event1 },
+    { image: event3 },
+    { image: event4 },
+    { image: event2 },
+    { image: event8 },
+    { image: event5 },
+    { image: event6 },
+    { image: event7 },
+    { image: event9 },
 ];
-
 const N = highlights.length;
-// 3 copies back to back -> plenty of buffer on both sides for rapid clicks
 const railItems = [...highlights, ...highlights, ...highlights];
 
 const LiveMoments = () => {
     const scrollRef = useRef<HTMLDivElement | null>(null);
-    // absoluteIndex runs across all 3 copies; start in the middle copy
     const [absoluteIndex, setAbsoluteIndex] = useState(N);
     const recentering = useRef(false);
 
@@ -170,26 +166,19 @@ const LiveMoments = () => {
                         <div
                             ref={scrollRef}
                             onScroll={handleManualScroll}
-                            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [&::-webkit-scrollbar]:hidden lg:gap-6"
+                            className="flex gap-4 overflow-x-auto overflow-y-visible snap-x snap-mandatory pb-4 pt-2 [&::-webkit-scrollbar]:hidden lg:gap-6"
                             style={{ scrollbarWidth: "none", touchAction: "pan-x" }}
                         >
                             {railItems.map((item, index) => (
-                                <motion.div
+                                <div
                                     key={`${item.image}-${index}`}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, delay: (index % N) * 0.1 }}
-                                    whileHover={{ y: -8 }}
-                                    className="group relative aspect-[3/4] w-[60%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 lg:w-[23%]"
+                                    className="group relative aspect-[3/4] w-[60%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 transition-transform duration-500 lg:w-[23%] lg:hover:-translate-y-2"
                                 >
                                     <img
                                         src={item.image}
-                                        alt={item.title}
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
                     </div>

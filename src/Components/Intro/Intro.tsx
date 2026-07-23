@@ -130,16 +130,30 @@ const Intro = () => {
                         ))}
                     </div>
 
-                    {/* Button */}
-                    <motion.button
-                        whileHover={{ scale: 1.05, y: -3 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="group mt-6 inline-flex items-center gap-3 rounded-full border border-red-500 bg-red-600 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-all hover:bg-red-500 lg:mt-12 lg:gap-4 lg:px-7 lg:py-4 lg:text-base"
-                        onClick={handleBookNow}
-                    >
-                        Book Now
-                        <FaArrowRightLong className="transition group-hover:translate-x-2" />
-                    </motion.button>
+                    {/* Buttons */}
+                    <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-12">
+                        <motion.button
+                            whileHover={{ scale: 1.05, y: -3 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="group inline-flex items-center gap-3 rounded-full border border-red-500 bg-red-600 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-all hover:bg-red-500 lg:gap-4 lg:px-7 lg:py-4 lg:text-base"
+                            onClick={handleBookNow}
+                        >
+                            Book Now
+                            <FaArrowRightLong className="transition group-hover:translate-x-2" />
+                        </motion.button>
+
+                        <motion.a
+                            href="https://drive.google.com/drive/u/1/folders/1B924NL9_1JloC7pqtjMyoQW6AhiOsOou"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.05, y: -3 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur-md transition-all hover:border-red-500/40 hover:bg-white/10 lg:gap-4 lg:px-7 lg:py-4 lg:text-base"
+                        >
+                            Press Kit
+                            <FaArrowRightLong className="transition group-hover:translate-x-2" />
+                        </motion.a>
+                    </div>
                 </motion.div>
             </div>
         </section>
