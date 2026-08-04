@@ -38,9 +38,7 @@ const HeroIntroTransition: React.FC = () => {
                 },
             });
 
-            // Camera physically zooms toward the portal point
             tl.to(zoomTarget, { scale: 5.5, ease: "none" }, 0)
-                // Portal opens outward from the same point, revealing the new world
                 .to(
                     overlayRef.current,
                     { clipPath: `circle(100% at ${PORTAL_X} ${PORTAL_Y})`, ease: "none" },
@@ -48,7 +46,19 @@ const HeroIntroTransition: React.FC = () => {
                 );
         }, pinRef);
 
-        return () => ctx.revert();
+        let resizeTimeout: ReturnType<typeof setTimeout>;
+        const resizeObserver = new ResizeObserver(() => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => ScrollTrigger.refresh(), 100);
+        });
+
+        if (pinRef.current) resizeObserver.observe(pinRef.current);
+
+        return () => {
+            ctx.revert();
+            resizeObserver.disconnect();
+            clearTimeout(resizeTimeout);
+        };
     }, []);
 
     return (
