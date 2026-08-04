@@ -42,11 +42,28 @@ const galleryItems: GalleryItem[] = [
 // Autoplaying video used inside a grid card
 const CardVideo = ({ src, className }: { src: string; className?: string }) => {
     const ref = useRef<HTMLVideoElement>(null);
+
     useEffect(() => {
-        ref.current?.play().catch(() => { });
+        const video = ref.current;
+        if (!video) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    video.play().catch(() => { });
+                } else {
+                    video.pause();
+                }
+            },
+            { threshold: 0.3 }
+        );
+
+        observer.observe(video);
+        return () => observer.disconnect();
     }, []);
+
     return (
-        <video ref={ref} src={src} muted loop autoPlay playsInline preload="auto" className={className} />
+        <video ref={ref} src={src} muted loop playsInline preload="metadata" className={className} />
     );
 };
 
@@ -123,6 +140,7 @@ const Gallery = () => {
                                 ) : (
                                     <img
                                         src={item.src}
+                                        loading="lazy" decoding="async"
                                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     />
                                 )}
@@ -193,13 +211,7 @@ const Gallery = () => {
                             className="relative h-full w-full"
                         >
                             {selectedItem.type === "video" ? (
-                                <video
-                                    ref={modalVideoRef}
-                                    src={selectedItem.src}
-                                    autoPlay
-                                    loop
-                                    playsInline
-                                    muted={isMuted}
+                                <video autoPlay loop muted playsInline preload="metadata"
                                     controls={false}
                                     onClick={(e) => {
                                         const vid = e.currentTarget;
@@ -210,6 +222,7 @@ const Gallery = () => {
                             ) : (
                                 <img
                                     src={selectedItem.src}
+                                    loading="lazy" decoding="async"
                                     className="h-full w-full object-contain"
                                 />
                             )}

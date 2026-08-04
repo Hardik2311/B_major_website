@@ -175,6 +175,7 @@ const LiveMoments = () => {
                                     className="group relative aspect-[3/4] w-[60%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 transition-transform duration-500 lg:w-[23%] lg:hover:-translate-y-2"
                                 >
                                     <img
+                                        loading="lazy" decoding="async"
                                         src={item.image}
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                                     />
